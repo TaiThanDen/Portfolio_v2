@@ -28,7 +28,7 @@ const projects: Project[] = [
         description:
             "I built a desktop app that uses a Chrome extension to import manga pages, then runs OCR, AI translation, and speech-bubble typesetting. It uses context from each series to keep names and terminology consistent across chapters.",
         image: mangat,
-        screenshotAlt: "MangaT speech bubble formatting controls and live text preview",
+        screenshotAlt: "MangaT reader displaying a manga page beside the Vietnamese translation controls",
         techStack: ["Python", "PySide6", "Chrome Extensions", "Gemini API", "SQLite"],
         link: "https://github.com/TaiThanDen/MangaT",
         featured: true,
