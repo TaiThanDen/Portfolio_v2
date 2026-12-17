@@ -28,7 +28,7 @@ import {
     SiSupabase,
 } from "react-icons/si";
 import { FaJava } from "react-icons/fa";
-import { LuCamera, LuDatabase, LuNetwork, LuScanText, LuSearch } from "react-icons/lu";
+import { LuDatabase, LuNetwork, LuScanText, LuSearch } from "react-icons/lu";
 import { DiMsqlServer } from "react-icons/di";
 
 
@@ -61,7 +61,6 @@ const skills: Skill[] = [
     { name: "Jetpack Compose", category: "Android UI", icon: SiJetpackcompose, color: "#34D399" },
     { name: "Room", category: "Android Storage", icon: LuDatabase, color: "#34D399" },
     { name: "Java", category: "Language", icon: FaJava, color: "#F87171" },
-    { name: "CameraX", category: "Android Camera", icon: LuCamera, color: "#34D399" },
 
     // Desktop, browser and AI
     { name: "Python", category: "Language", icon: SiPython, color: "#FFD343" },

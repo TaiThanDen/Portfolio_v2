@@ -4,9 +4,8 @@ import cineflex from "../public/assets/projects/cineflex.jpg";
 import techzone from "../public/assets/projects/techzone.png";
 import ASM_VUE from "../public/assets/projects/ASM_VUE_post.png";
 import vantaituanhai from "../public/assets/projects/vantaituanhai.png";
-import mangat from "../public/assets/projects/mangat.png";
-import quickexpense from "../public/assets/projects/quickexpense.png";
-import timecounter from "../public/assets/projects/timecounter.png";
+import mangat from "../public/assets/projects/mangat-app.webp";
+import quickexpense from "../public/assets/projects/quickexpense-app.webp";
 import type { StaticImageData } from "next/image";
 
 export interface Project {
@@ -15,6 +14,7 @@ export interface Project {
     subtitle: string;
     description: string;
     image: string | StaticImageData;
+    screenshotAlt?: string;
     techStack: string[];
     link?: string;
     featured: boolean;
@@ -28,6 +28,7 @@ const projects: Project[] = [
         description:
             "I built a desktop app that uses a Chrome extension to import manga pages, then runs OCR, AI translation, and speech-bubble typesetting. It uses context from each series to keep names and terminology consistent across chapters.",
         image: mangat,
+        screenshotAlt: "MangaT speech bubble formatting controls and live text preview",
         techStack: ["Python", "PySide6", "Chrome Extensions", "Gemini API", "SQLite"],
         link: "https://github.com/TaiThanDen/MangaT",
         featured: true,
@@ -39,18 +40,8 @@ const projects: Project[] = [
         description:
             "I built an Android app for offline expense logging, transaction search, and spending reports. I integrated AI to extract details from receipt photos and categorize expenses.",
         image: quickexpense,
+        screenshotAlt: "QuickExpense monthly statistics with a spending trend and category breakdown",
         techStack: ["Kotlin", "Jetpack Compose", "Room"],
-        featured: true,
-    },
-    {
-        id: "timecounter",
-        title: "Timecounter",
-        subtitle: "Android camera app · Community beta",
-        description:
-            "I built an Android camera app that saves photos and videos with time and location watermarks. Users can edit watermark templates and review captures in a local gallery.",
-        image: timecounter,
-        techStack: ["Java", "CameraX"],
-        link: "https://github.com/TaiThanDen/Timecounter",
         featured: true,
     },
     {

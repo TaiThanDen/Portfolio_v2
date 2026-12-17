@@ -158,9 +158,10 @@ function ProjectCarousel({ onSelect }: { onSelect: (index: number) => void }) {
             >
               <Image
                 src={project.image}
-                alt={project.title}
+                alt={project.screenshotAlt ?? project.title}
+                unoptimized={Boolean(project.screenshotAlt)}
                 fill
-                className="object-cover"
+                className={project.screenshotAlt ? "object-contain" : "object-cover"}
                 sizes="(max-width: 768px) 100vw, 50vw"
                 priority={i === 0}
               />
@@ -359,9 +360,10 @@ function AllProjectsList() {
             <div className="w-12 h-12 rounded-lg overflow-hidden shrink-0 relative">
               <Image
                 src={project.image}
-                alt={project.title}
+                alt={project.screenshotAlt ?? project.title}
+                unoptimized={Boolean(project.screenshotAlt)}
                 fill
-                className="object-cover"
+                className={project.screenshotAlt ? "object-contain" : "object-cover"}
                 sizes="48px"
               />
             </div>
@@ -402,9 +404,15 @@ function AllProjectsList() {
             >
               <Image
                 src={project.image}
-                alt={project.title}
+                alt={project.screenshotAlt ?? project.title}
+                unoptimized={Boolean(project.screenshotAlt)}
                 fill
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
+                className={cn(
+                  "transition-transform duration-500",
+                  project.screenshotAlt
+                    ? "object-contain"
+                    : "object-cover group-hover:scale-105",
+                )}
                 sizes="(max-width: 1024px) 50vw, 25vw"
               />
 
