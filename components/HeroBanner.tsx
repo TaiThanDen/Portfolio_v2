@@ -235,6 +235,7 @@ export default function HeroBanner({
         </motion.p>
 
         <motion.div
+          className="flex flex-wrap items-center gap-3"
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 3.2, ease: "easeOut" }}
@@ -242,6 +243,13 @@ export default function HeroBanner({
           <AnimatedArrowButton href={ctaHref} onClick={handleCtaClick}>
             {ctaText}
           </AnimatedArrowButton>
+          <a
+            href="/Pham_Tan_Tai_CV_Software_Developer_EN.pdf"
+            download
+            className="inline-flex min-h-14 items-center rounded-full border-2 border-gray-300 bg-white px-7 font-medium text-gray-900 transition-colors hover:border-gray-600 focus-visible:outline-2 focus-visible:outline-offset-2"
+          >
+            Download English CV
+          </a>
         </motion.div>
       </div>
     </div>
