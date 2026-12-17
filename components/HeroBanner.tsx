@@ -6,6 +6,8 @@ import { SiZalo } from "react-icons/si";
 import Image from "next/image";
 import AnimatedArrowButton from "@/components/ui/AnimatedArrowButton";
 
+const englishCvHref = "/Pham_Tan_Tai_CV_Software_Developer_EN.pdf";
+
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export interface SocialLink {
@@ -44,8 +46,8 @@ export default function HeroBanner({
   avatarSrc = "/assets/avt.jpg",
   sinceYear = "2021 – PRESENT",
   description = "I'm dedicated to crafting websites that bring your ideas to life, combining design and development to deliver fast, impactful results.",
-  ctaText = "See featured projects",
-  ctaHref = "#featured-projects",
+  ctaText = "Download English CV",
+  ctaHref = englishCvHref,
   socialLinks = defaultSocialLinks,
 }: HeroBannerProps) {
   const handleCtaClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -235,21 +237,17 @@ export default function HeroBanner({
         </motion.p>
 
         <motion.div
-          className="flex flex-wrap items-center gap-3"
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 3.2, ease: "easeOut" }}
         >
-          <AnimatedArrowButton href={ctaHref} onClick={handleCtaClick}>
+          <AnimatedArrowButton
+            href={ctaHref}
+            onClick={handleCtaClick}
+            download={ctaHref === englishCvHref}
+          >
             {ctaText}
           </AnimatedArrowButton>
-          <a
-            href="/Pham_Tan_Tai_CV_Software_Developer_EN.pdf"
-            download
-            className="inline-flex min-h-14 items-center rounded-full border-2 border-gray-300 bg-white px-7 font-medium text-gray-900 transition-colors hover:border-gray-600 focus-visible:outline-2 focus-visible:outline-offset-2"
-          >
-            Download English CV
-          </a>
         </motion.div>
       </div>
     </div>

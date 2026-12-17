@@ -8,6 +8,7 @@ export type ButtonSize = "sm" | "md" | "lg";
 
 interface AnimatedArrowButtonProps {
   href?: string;
+  download?: boolean;
   children: React.ReactNode;
   onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
   /** Visual style of the button. Default: "primary" */
@@ -52,6 +53,7 @@ const iconColorByVariant: Record<ButtonVariant, string> = {
 
 export default function AnimatedArrowButton({
   href = "#",
+  download,
   children,
   onClick,
   variant = "primary",
@@ -67,6 +69,7 @@ export default function AnimatedArrowButton({
   return (
     <a
       href={href}
+      download={download}
       onClick={onClick}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
