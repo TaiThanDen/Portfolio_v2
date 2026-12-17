@@ -1,15 +1,20 @@
 import { IconType } from "react-icons";
 import {
+    SiGooglechrome,
+    SiGooglegemini,
+    SiJetpackcompose,
+    SiKotlin,
     SiNextdotjs,
+    SiPython,
+    SiQt,
+    SiSqlite,
     SiReact,
     SiVuedotjs,
     SiTypescript,
     SiJavascript,
     SiTailwindcss,
     SiNodedotjs,
-    SiDocker,
     SiPostgresql,
-    SiMongodb,
     SiFirebase,
     SiGit,
     SiGithub,
@@ -22,6 +27,8 @@ import {
     SiMysql,
     SiSupabase,
 } from "react-icons/si";
+import { FaJava } from "react-icons/fa";
+import { LuCamera, LuDatabase, LuNetwork, LuScanText, LuSearch } from "react-icons/lu";
 import { DiMsqlServer } from "react-icons/di";
 
 
@@ -47,11 +54,27 @@ const skills: Skill[] = [
     { name: "HTML", category: "Markup", icon: SiHtml5, color: "#E34F26" },
     { name: "CSS", category: "Style", icon: SiCss3, color: "#1572B6" },
 
+    { name: "REST APIs", category: "Web", icon: LuNetwork, color: "#38BDF8" },
+
+    // Android
+    { name: "Kotlin", category: "Language", icon: SiKotlin, color: "#A78BFA" },
+    { name: "Jetpack Compose", category: "Android UI", icon: SiJetpackcompose, color: "#34D399" },
+    { name: "Room", category: "Android Storage", icon: LuDatabase, color: "#34D399" },
+    { name: "Java", category: "Language", icon: FaJava, color: "#F87171" },
+    { name: "CameraX", category: "Android Camera", icon: LuCamera, color: "#34D399" },
+
+    // Desktop, browser and AI
+    { name: "Python", category: "Language", icon: SiPython, color: "#FFD343" },
+    { name: "PySide6", category: "Desktop UI", icon: SiQt, color: "#41CD52" },
+    { name: "Chrome Extensions", category: "Browser", icon: SiGooglechrome, color: "#4285F4" },
+    { name: "Gemini API", category: "AI", icon: SiGooglegemini, color: "#A78BFA" },
+    { name: "OCR", category: "Text Recognition", icon: LuScanText, color: "#38BDF8" },
+    { name: "RAG", category: "AI Retrieval", icon: LuSearch, color: "#A78BFA" },
+    { name: "SQLite", category: "Database", icon: SiSqlite, color: "#38BDF8" },
+
     // ─── Databases & Infra ───
     { name: "PostgreSQL", category: "Database", icon: SiPostgresql, color: "#4169E1" },
-    // { name: "MongoDB", category: "Database", icon: SiMongodb, color: "#47A248" },
     { name: "Firebase", category: "BaaS", icon: SiFirebase, color: "#FFCA28" },
-    // { name: "Docker", category: "DevOps", icon: SiDocker, color: "#2496ED" },
     { name: "Vercel", category: "Platform", icon: SiVercel, color: "#ffffff" },
     { name: "SQL Server", category: "Database", icon: DiMsqlServer, color: "#CC2927" },
 

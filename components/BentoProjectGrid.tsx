@@ -112,6 +112,7 @@ function ProjectCarousel({ onSelect }: { onSelect: (index: number) => void }) {
     Autoplay({ delay: 4000, stopOnInteraction: false }),
   ]);
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const activeLink = featuredProjects[selectedIndex]?.link;
 
   const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
   const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
@@ -168,19 +169,21 @@ function ProjectCarousel({ onSelect }: { onSelect: (index: number) => void }) {
         </div>
       </div>
 
-      <div className="absolute bottom-4 left-4 right-4 z-20 flex items-center justify-between gap-3">
-        <a
-          target="_blank"
-          rel="noopener noreferrer"
-          href={featuredProjects[selectedIndex]?.link ?? "#"}
-          className="flex items-center gap-1.5 text-xs font-semibold text-white bg-black/60 backdrop-blur-md border border-white/15 rounded-full px-4 py-2 hover:bg-black/80 transition-colors"
-        >
-          View Project <ArrowUpRight size={12} />
-        </a>
+      <div className="absolute bottom-4 left-4 right-4 z-20 flex flex-wrap items-center justify-between gap-3">
+        {activeLink && (
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            href={activeLink}
+            className="flex items-center gap-1.5 text-xs font-semibold text-white bg-black/60 backdrop-blur-md border border-white/15 rounded-full px-4 py-2 hover:bg-black/80 transition-colors"
+          >
+            View Project <ArrowUpRight size={12} />
+          </a>
+        )}
 
         <div className="flex items-center gap-3 border-2 border-white/10 rounded-full px-3 py-4 bg-black/30 backdrop-blur-md">
           <div className="flex items-center gap-2">
-            {featuredProjects.map((_, i) => (
+            {featuredProjects.map((project, i) => (
               <button
                 key={i}
                 onClick={() => emblaApi?.scrollTo(i)}
@@ -190,7 +193,8 @@ function ProjectCarousel({ onSelect }: { onSelect: (index: number) => void }) {
                     ? "w-5 h-2 bg-white"
                     : "w-2 h-2 bg-white/40 hover:bg-white/70",
                 )}
-                aria-label={`Go to slide ${i + 1}`}
+                aria-label={`Show ${project.title}`}
+                aria-current={i === selectedIndex ? "true" : undefined}
               />
             ))}
           </div>
@@ -252,18 +256,20 @@ function ProjectInfo({ project }: { project: Project }) {
             {project.description}
           </p>
 
-          <a
-            target="_blank"
-            rel="noopener noreferrer"
-            href={project.link}
-            className="mt-4 flex items-center justify-between w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-white text-sm font-medium hover:bg-white/10 transition-colors group"
-          >
-            <span>View Details</span>
-            <ArrowUpRight
-              size={16}
-              className="text-white/50 group-hover:text-white transition-colors"
-            />
-          </a>
+          {project.link && (
+            <a
+              target="_blank"
+              rel="noopener noreferrer"
+              href={project.link}
+              className="mt-4 flex items-center justify-between w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-white text-sm font-medium hover:bg-white/10 transition-colors group"
+            >
+              <span>View Details</span>
+              <ArrowUpRight
+                size={16}
+                className="text-white/50 group-hover:text-white transition-colors"
+              />
+            </a>
+          )}
         </motion.div>
       </AnimatePresence>
     </div>
@@ -369,10 +375,12 @@ function AllProjectsList() {
               </p>
             </div>
 
-            <ArrowUpRight
-              size={14}
-              className="text-white/20 shrink-0 group-hover:text-white/60 transition-colors"
-            />
+            {project.link && (
+              <ArrowUpRight
+                size={14}
+                className="text-white/20 shrink-0 group-hover:text-white/60 transition-colors"
+              />
+            )}
           </motion.a>
         ))}
       </div>
@@ -411,11 +419,13 @@ function AllProjectsList() {
                 </div>
               </div>
 
-              <div className="absolute top-3 right-3 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <div className="w-7 h-7 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center">
-                  <ArrowUpRight size={12} className="text-white" />
+              {project.link && (
+                <div className="absolute top-3 right-3 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <div className="w-7 h-7 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center">
+                    <ArrowUpRight size={12} className="text-white" />
+                  </div>
                 </div>
-              </div>
+              )}
             </motion.a>
           ))}
         </div>
